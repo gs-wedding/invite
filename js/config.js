@@ -25,18 +25,18 @@ window.WEDDING = {
   },
 
   bride: {
-    name: "Meenakshi", ta: "மீனாட்சி",
-    parents: "D/o Mr. R. Sundaram & Mrs. S. Valli",
+    name: "Rajagowri G", ta: "மீனாட்சி",
+    parents: "D/o Mr. R. Giridharan & Mrs. G. Rajeshwari",
     parentsTa: "திரு. ரா. சுந்தரம் – திருமதி. சு. வள்ளி அவர்களின் மகள்",
   },
   groom: {
-    name: "Karthik", ta: "கார்த்திக்",
-    parents: "S/o Mr. K. Ramanathan & Mrs. R. Kamala",
+    name: "Arunsivaram R", ta: "கார்த்திக்",
+    parents: "S/o Mr. P. Ramamurthy & Mrs. R. Shanmugalakshmi",
     parentsTa: "திரு. க. ராமநாதன் – திருமதி. ரா. கமலா அவர்களின் மகன்",
   },
 
   inviters: {
-    both:  { en: "The families of Sundaram & Ramanathan", ta: "சுந்தரம் – ராமநாதன் குடும்பத்தினர்" },
+    both:  { en: "The families of Giridharan & Ramamurthy", ta: "சுந்தரம் – ராமநாதன் குடும்பத்தினர்" },
     bride: { en: "Mr. R. Sundaram & Mrs. S. Valli", ta: "திரு. ரா. சுந்தரம் – திருமதி. சு. வள்ளி" },
     groom: { en: "Mr. K. Ramanathan & Mrs. R. Kamala", ta: "திரு. க. ராமநாதன் – திருமதி. ரா. கமலா" },
   },
@@ -54,8 +54,8 @@ window.WEDDING = {
   },
 
   venue: {
-    name: "Sri Lakshmi Kalyana Mandapam",
-    address: "12, North Mada Street, Mylapore, Chennai – 600004",
+    name: "Saral Swaram Community Hall",
+    address: "Anuvijay Township, Chettikulam, Koodankulam, Tirunelveli, Tamil Nadu 627120",
     mapQuery: "Mylapore, Chennai",
     notes: [
       "Valet parking available at the mandapam",
