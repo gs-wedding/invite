@@ -1,0 +1,338 @@
+/* =========================================================================
+   THEMES — every colour/font lives in these variables.
+   ========================================================================= */
+:root, [data-theme="silk"] {           /* Kanchipuram Silk: maroon + zari gold */
+  --bg: #5a0f1f; --bg2: #43091a; --ink: #fbe9c6; --muted: #e6c99a;
+  --accent: #d9ab45; --accent-2: #f07a22; --accent-ink: #3d0814;
+  --card: rgba(255, 228, 170, .07); --card-line: rgba(217, 171, 69, .45);
+  --leaf: #4e7d2c; --flower: #f29a1d; --flower-2: #ffd34d;
+  --door: linear-gradient(90deg, #6e1426, #4c0b1b);
+  --display: "Cinzel Decorative", serif; --heading: "Cinzel", serif;
+  --body: "Cormorant Garamond", "Noto Serif Tamil", serif; --script: "Great Vibes", cursive;
+  --hero-bg:
+    radial-gradient(ellipse at 50% 0%, rgba(240,122,34,.35), transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(0,0,0,.45), transparent 60%),
+    var(--bg);
+}
+[data-theme="malligai"] {              /* Malligai Morning: jasmine ivory + banana leaf + marigold */
+  --bg: #fbf6ea; --bg2: #f2ead3; --ink: #2c3a1e; --muted: #6a6a4a;
+  --accent: #b9771a; --accent-2: #2f6b3a; --accent-ink: #fffaf0;
+  --card: #fffdf7; --card-line: rgba(185, 119, 26, .35);
+  --leaf: #3f7d36; --flower: #f39c12; --flower-2: #ffffff;
+  --door: linear-gradient(90deg, #f6ecd2, #e9dbb5);
+  --display: "Yeseva One", serif; --heading: "Yeseva One", serif;
+  --body: "Cormorant Garamond", "Noto Serif Tamil", serif; --script: "Great Vibes", cursive;
+  --hero-bg:
+    radial-gradient(circle at 15% 20%, rgba(243,156,18,.12), transparent 35%),
+    radial-gradient(circle at 85% 70%, rgba(47,107,58,.10), transparent 35%),
+    var(--bg);
+}
+[data-theme="night"] {                 /* Thanjavur Night: indigo + peacock + lamp-gold */
+  --bg: #0d1b3d; --bg2: #08122b; --ink: #f4e8cc; --muted: #c9b98f;
+  --accent: #e8b95a; --accent-2: #1fa39a; --accent-ink: #08122b;
+  --card: rgba(232, 185, 90, .06); --card-line: rgba(232, 185, 90, .35);
+  --leaf: #1f8a5a; --flower: #e8b95a; --flower-2: #fff3c4;
+  --door: linear-gradient(90deg, #13285a, #0b1838);
+  --display: "Cinzel Decorative", serif; --heading: "Cinzel", serif;
+  --body: "Cormorant Garamond", "Noto Serif Tamil", serif; --script: "Great Vibes", cursive;
+  --hero-bg:
+    radial-gradient(1.5px 1.5px at 20% 30%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 20%, #fff9 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 85% 55%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 35% 75%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 55% 45%, #fff6 50%, transparent 51%),
+    radial-gradient(ellipse at 50% 110%, rgba(232,185,90,.35), transparent 55%),
+    var(--bg);
+}
+html[lang="ta"] { --display: "Noto Serif Tamil", serif; --heading: "Noto Serif Tamil", serif; }
+
+/* =========================================================================
+   BASE
+   ========================================================================= */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 19px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  transition: background .6s, color .6s;
+}
+body.locked { overflow: hidden; }
+a { color: var(--accent); }
+.section { position: relative; padding: 72px 20px 80px; text-align: center; }
+.section.alt { background: var(--bg2); }
+.title { font-family: var(--heading); font-weight: 600; font-size: clamp(26px, 5vw, 40px); color: var(--accent); margin: 0 0 8px; letter-spacing: .03em; }
+.sub { margin: 0 auto 32px; color: var(--muted); font-style: italic; max-width: 560px; }
+
+/* Temple-border (zari) — triangles like a silk saree border */
+.zari {
+  position: absolute; inset: 0 0 auto 0; height: 14px; opacity: .9;
+  background:
+    linear-gradient(135deg, var(--accent) 25%, transparent 25%) -7px 0 / 14px 14px repeat-x,
+    linear-gradient(225deg, var(--accent) 25%, transparent 25%) -7px 0 / 14px 14px repeat-x;
+  border-top: 3px solid var(--accent);
+}
+.zari::after { content: ""; position: absolute; left: 0; right: 0; top: 16px; height: 2px; background: var(--accent-2); opacity: .7; }
+
+.btn {
+  display: inline-block; border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+  font: 600 16px/1 var(--heading); letter-spacing: .06em; padding: 14px 22px; border-radius: 999px;
+  cursor: pointer; text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px -8px var(--accent); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.big { width: 100%; padding: 18px; font-size: 18px; }
+.btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+
+.pillaiyar { font-family: "Noto Serif Tamil", serif; font-size: 44px; color: var(--accent); line-height: 1; }
+.pillaiyar.small { font-size: 30px; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* =========================================================================
+   GATE (temple doors)
+   ========================================================================= */
+.gate { position: fixed; inset: 0; z-index: 100; perspective: 1800px; display: grid; place-items: center; }
+.door {
+  position: absolute; top: 0; bottom: 0; width: 50%; background: var(--door);
+  transition: transform 1.8s cubic-bezier(.6,.05,.3,1); backface-visibility: hidden;
+  box-shadow: inset 0 0 0 10px rgba(0,0,0,.08), inset 0 0 0 14px var(--accent);
+}
+.door::before { /* brass studs */
+  content: ""; position: absolute; inset: 28px;
+  background: radial-gradient(circle, var(--accent) 3.5px, transparent 4.5px) 0 0 / 52px 52px;
+  opacity: .75; border: 2px solid var(--accent); border-radius: 4px;
+}
+.door.left { left: 0; transform-origin: left center; }
+.door.right { right: 0; transform-origin: right center; }
+.knocker { position: absolute; top: 50%; width: 34px; height: 34px; border: 4px solid var(--accent); border-radius: 50%; margin-top: -17px; z-index: 1; }
+.door.left .knocker { right: 26px; } .door.right .knocker { left: 26px; }
+.gate.open .door.left { transform: rotateY(-105deg); }
+.gate.open .door.right { transform: rotateY(105deg); }
+.gate.open .gate-center { opacity: 0; transform: scale(1.15); pointer-events: none; }
+.gate.gone { display: none; }
+.gate-center {
+  position: relative; z-index: 2; text-align: center; padding: 34px 30px 30px; width: min(86vw, 380px);
+  background: var(--bg2); border: 2px solid var(--accent); border-radius: 200px 200px 18px 18px;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); transition: opacity .7s, transform .7s;
+}
+.gate-lamp { width: 54px; margin: 6px auto 4px; }
+.gate-dear { margin: 6px 0 0; color: var(--muted); font-style: italic; min-height: 1.4em; }
+.gate-names { font: 400 clamp(38px, 10vw, 52px)/1.1 var(--script); color: var(--accent); margin: 4px 0 18px; }
+.gate-names em { font-style: normal; font-size: .7em; color: var(--ink); }
+.gate-btn {
+  border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 999px;
+  font: 600 15px/1 var(--heading); letter-spacing: .12em; text-transform: uppercase; padding: 14px 26px; cursor: pointer;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); } 50% { box-shadow: 0 0 0 14px transparent; } }
+
+/* =========================================================================
+   HERO
+   ========================================================================= */
+.hero { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 120px 20px 80px; background: var(--hero-bg); overflow: hidden; text-align: center; }
+.thoranam { position: absolute; top: 0; left: 0; right: 0; height: 110px; z-index: 2; pointer-events: none; }
+.thoranam svg { width: 100%; height: 100%; }
+.thoranam .leaf { transform-box: fill-box; transform-origin: top center; animation: sway 4s ease-in-out infinite; }
+@keyframes sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.hero-inner { position: relative; z-index: 1; max-width: 680px; }
+.invocation { font-family: var(--heading); letter-spacing: .25em; text-transform: uppercase; font-size: 13px; color: var(--accent); margin: 6px 0 18px; }
+html[lang="ta"] .invocation { letter-spacing: .05em; font-size: 16px; }
+.blessing { font-style: italic; color: var(--muted); margin: 0 auto 18px; max-width: 520px; }
+.dear { font: 400 34px/1.2 var(--script); color: var(--accent-2); margin: 0 0 4px; min-height: 0; }
+.dear:empty { display: none; }
+.invite-line { margin: 0 0 6px; }
+.names { margin: 6px 0 14px; display: flex; flex-direction: column; align-items: center; }
+.names .name { font: 400 clamp(64px, 16vw, 112px)/1 var(--script); color: var(--accent); text-shadow: 0 2px 30px color-mix(in srgb, var(--accent) 35%, transparent); }
+.names .amp { font-family: var(--display); font-size: 28px; color: var(--accent-2); margin: -4px 0; }
+.parents p { margin: 2px 0; color: var(--muted); font-size: 17px; }
+.hero-date { margin: 26px auto 0; display: inline-flex; flex-direction: column; gap: 2px; padding: 16px 34px; border-top: 1px solid var(--card-line); border-bottom: 1px solid var(--card-line); }
+.hero-date .label { font: 600 12px var(--heading); letter-spacing: .3em; text-transform: uppercase; color: var(--accent-2); }
+.hero-date strong { font: 600 clamp(20px, 4vw, 26px) var(--heading); color: var(--accent); }
+.tamil-date { font-family: "Noto Serif Tamil", serif; font-size: 15px; color: var(--muted); }
+.scroll-cue { display: block; margin: 36px auto 0; width: 26px; height: 42px; border: 2px solid var(--accent); border-radius: 14px; position: relative; }
+.scroll-cue span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; background: var(--accent); border-radius: 2px; animation: cue 1.6s infinite; }
+@keyframes cue { to { transform: translateY(14px); opacity: 0; } }
+
+/* Theme-specific hero decor */
+.decor { position: absolute; pointer-events: none; display: none; }
+[data-theme="silk"] .decor-gopuram { display: block; bottom: -10px; left: 50%; width: min(560px, 120vw); transform: translateX(-50%); opacity: .14; }
+[data-theme="night"] .decor-lamps { display: flex; justify-content: space-between; inset: auto 4vw 4vh 4vw; }
+.decor-lamps > div { width: clamp(60px, 11vw, 110px); filter: drop-shadow(0 0 24px rgba(255,190,80,.5)); }
+.decor svg, .gate-lamp svg { width: 100%; height: auto; display: block; }
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker .18s infinite alternate; }
+@keyframes flicker { from { transform: scale(1, 1) rotate(-2deg); } to { transform: scale(.92, 1.08) rotate(2deg); } }
+
+/* =========================================================================
+   SCRATCH + COUNTDOWN
+   ========================================================================= */
+.scratch { position: relative; width: min(92vw, 440px); height: 170px; margin: 0 auto; border-radius: 18px; overflow: hidden; border: 2px solid var(--accent); background: var(--card); touch-action: none; }
+.scratch-under { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; }
+.scratch-under div { display: flex; flex-direction: column; }
+.scratch-under div + div { border-left: 1px solid var(--card-line); }
+.scratch-under small { font: 600 12px var(--heading); letter-spacing: .25em; text-transform: uppercase; color: var(--muted); }
+.scratch-under b { font: 600 40px var(--heading); color: var(--accent); }
+#scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; transition: opacity .8s; }
+#scratchCanvas.done { opacity: 0; pointer-events: none; }
+.countdown { display: flex; justify-content: center; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+.countdown div { width: 84px; padding: 14px 6px; border: 1px solid var(--card-line); border-radius: 14px 14px 40px 40px; background: var(--card); }
+.countdown b { display: block; font: 600 32px var(--heading); color: var(--accent); }
+.countdown small { font-size: 14px; color: var(--muted); }
+
+/* =========================================================================
+   EVENTS (timeline)
+   ========================================================================= */
+.event-days { display: grid; gap: 40px; max-width: 980px; margin: 20px auto 0; }
+@media (min-width: 860px) { .event-days { grid-template-columns: 1fr 1fr; } }
+.day-head { font: 600 14px var(--heading); letter-spacing: .25em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 4px; }
+.day-date { font: 600 22px var(--heading); color: var(--accent); margin-bottom: 18px; }
+.timeline { position: relative; text-align: left; padding-left: 34px; }
+.timeline::before { content: ""; position: absolute; left: 12px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--accent), transparent); }
+.ev { position: relative; margin-bottom: 18px; padding: 16px 18px; background: var(--card); border: 1px solid var(--card-line); border-radius: 14px; }
+.ev::before { content: ""; position: absolute; left: -28px; top: 22px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg2); }
+.ev.highlight { border: 2px solid var(--accent); box-shadow: 0 10px 40px -14px var(--accent); }
+.ev.highlight::after { content: "★"; position: absolute; top: 10px; right: 14px; color: var(--accent); }
+.ev-time { font: 600 14px var(--heading); color: var(--accent-2); letter-spacing: .05em; }
+.ev h4 { margin: 2px 0 0; font: 600 20px var(--heading); color: var(--ink); }
+.ev .ta { font-family: "Noto Serif Tamil", serif; font-size: 15px; color: var(--muted); }
+.ev p { margin: 6px 0 8px; font-size: 17px; }
+.ev a { font-size: 14px; font-family: var(--heading); text-decoration: none; }
+
+/* =========================================================================
+   RITUALS (flip cards)
+   ========================================================================= */
+.ritual-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; max-width: 980px; margin: 0 auto; }
+.ritual { perspective: 900px; height: 190px; cursor: pointer; background: none; border: 0; padding: 0; font: inherit; color: inherit; }
+.ritual-inner { position: relative; width: 100%; height: 100%; transition: transform .7s; transform-style: preserve-3d; }
+.ritual.flipped .ritual-inner { transform: rotateY(180deg); }
+.ritual-face { position: absolute; inset: 0; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 16px; border-radius: 16px; border: 1px solid var(--card-line); background: var(--card); }
+.ritual-face.front b { font: 600 19px var(--heading); color: var(--accent); }
+.ritual-face.front span { font-family: "Noto Serif Tamil", serif; color: var(--muted); font-size: 15px; margin-top: 6px; }
+.ritual-face.front i { font-style: normal; font-size: 13px; color: var(--accent-2); margin-top: 14px; letter-spacing: .1em; }
+.ritual-face.back { transform: rotateY(180deg); background: var(--accent); color: var(--accent-ink); font-size: 16px; line-height: 1.4; }
+
+/* =========================================================================
+   FAMILY + NOTE
+   ========================================================================= */
+.family-grid { display: grid; gap: 18px; max-width: 760px; margin: 10px auto 0; }
+@media (min-width: 640px) { .family-grid { grid-template-columns: 1fr 1fr; } }
+.family-card { padding: 22px; border: 1px solid var(--card-line); border-radius: 16px; background: var(--card); }
+.family-card h4 { margin: 0 0 10px; font: 600 18px var(--heading); color: var(--accent); }
+.family-card ul { list-style: none; padding: 0; margin: 0; }
+.family-card li { padding: 4px 0; }
+.note { max-width: 620px; margin: 44px auto 0; font-size: 22px; font-style: italic; position: relative; padding: 0 20px; }
+.note::before { content: "❝"; display: block; font-size: 48px; color: var(--accent); line-height: 1; }
+.note cite { display: block; margin-top: 10px; font: 400 32px var(--script); color: var(--accent); font-style: normal; }
+
+/* =========================================================================
+   VENUE
+   ========================================================================= */
+.venue { display: grid; gap: 20px; max-width: 980px; margin: 20px auto 0; text-align: left; }
+@media (min-width: 820px) { .venue { grid-template-columns: 1fr 1.3fr; align-items: stretch; } }
+.venue-info { padding: 26px; border: 1px solid var(--card-line); border-radius: 16px; background: var(--card); }
+.venue-info h4 { margin: 0 0 6px; font: 600 22px var(--heading); color: var(--accent); }
+.venue-info ul { padding-left: 18px; color: var(--muted); }
+#venueMap { width: 100%; min-height: 320px; border: 2px solid var(--accent); border-radius: 16px; }
+
+/* =========================================================================
+   RSVP
+   ========================================================================= */
+.rsvp { max-width: 560px; margin: 0 auto; text-align: left; display: grid; gap: 18px; padding: 28px; border: 1px solid var(--card-line); border-radius: 22px; background: var(--card); }
+.rsvp label > span, .rsvp legend { display: block; font: 600 14px var(--heading); letter-spacing: .06em; color: var(--accent); margin-bottom: 6px; }
+.rsvp input:not([type=radio]):not([type=checkbox]), .rsvp textarea {
+  width: 100%; font: 18px var(--body); color: var(--ink); background: transparent;
+  border: 0; border-bottom: 1.5px solid var(--card-line); padding: 8px 2px; outline: none; transition: border-color .2s;
+}
+.rsvp input:focus, .rsvp textarea:focus { border-color: var(--accent); }
+.rsvp textarea { border: 1.5px solid var(--card-line); border-radius: 10px; padding: 10px; resize: vertical; }
+.choice { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.choice legend { width: 100%; margin-bottom: 8px; }
+.pill { position: relative; }
+.pill input { position: absolute; opacity: 0; }
+.pill span { display: inline-block; padding: 9px 16px; border: 1.5px solid var(--card-line); border-radius: 999px; cursor: pointer; font-size: 16px; transition: all .2s; }
+.pill input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pill input:focus-visible + span { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.if-yes { display: grid; gap: 18px; transition: opacity .3s; }
+.if-yes.off { display: none; }
+.stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--card-line); border-radius: 999px; overflow: hidden; }
+.stepper button { width: 44px; height: 42px; border: 0; background: transparent; color: var(--accent); font-size: 22px; cursor: pointer; }
+.stepper input { width: 52px !important; text-align: center; border: 0 !important; font-weight: 600; }
+.form-status { margin: 0; min-height: 1.3em; color: var(--accent-2); text-align: center; }
+.already { max-width: 560px; margin: -14px auto 18px; padding: 10px 16px; border-radius: 12px; background: var(--card); border: 1px dashed var(--accent); }
+
+/* =========================================================================
+   WISHES WALL
+   ========================================================================= */
+.wish-track { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.wish-row { display: flex; gap: 16px; width: max-content; animation: marquee 40s linear infinite; padding: 10px 0; }
+.wish-track:hover .wish-row { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.wish { width: 280px; flex: none; text-align: left; padding: 18px 20px; border-radius: 18px 18px 18px 4px; background: var(--card); border: 1px solid var(--card-line); }
+.wish p { margin: 0 0 8px; font-style: italic; }
+.wish b { font: 600 14px var(--heading); color: var(--accent); }
+
+/* =========================================================================
+   FOOTER, MODALS, PETALS, DEMO BAR
+   ========================================================================= */
+.footer { position: relative; padding: 130px 20px 120px; text-align: center; background: var(--bg2); }
+.footer .thoranam { top: 0; }
+.footer-names { font: 400 46px var(--script); color: var(--accent); margin: 8px 0 0; }
+.footer-names em { font-style: normal; font-size: .6em; }
+.contacts { color: var(--muted); font-size: 16px; }
+.tiny { font-family: var(--heading); font-size: 13px; letter-spacing: .15em; color: var(--muted); }
+
+.modal, .admin { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: rgba(0,0,0,.55); backdrop-filter: blur(4px); padding: 16px; }
+.modal[hidden], .admin[hidden] { display: none; }
+.modal-card { width: min(92vw, 420px); padding: 34px 28px; text-align: center; border-radius: 200px 200px 22px 22px; background: var(--bg); border: 2px solid var(--accent); animation: pop .5s cubic-bezier(.2,1.4,.4,1); }
+.modal-card h4 { font: 400 48px var(--script); color: var(--accent); margin: 8px 0; }
+@keyframes pop { from { transform: scale(.7); opacity: 0; } }
+
+#petals { position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden; }
+.petal { position: absolute; top: -30px; width: 12px; height: 16px; border-radius: 80% 0 80% 0; opacity: .75; animation: fall linear forwards; }
+.petal.round { border-radius: 50%; width: 10px; height: 10px; }
+@keyframes fall {
+  0% { transform: translate(0, 0) rotate(0); }
+  50% { transform: translate(var(--sway), 52vh) rotate(260deg); }
+  100% { transform: translate(calc(var(--sway) * -.5), 108vh) rotate(540deg); opacity: .7; }
+}
+
+.demo-bar {
+  position: fixed; z-index: 150; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; gap: 8px; align-items: center; padding: 8px; border-radius: 999px;
+  background: rgba(20, 16, 12, .82); color: #f5ecd8; backdrop-filter: blur(8px);
+  font: 13px system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.35); max-width: calc(100vw - 20px); flex-wrap: wrap; justify-content: center;
+}
+.demo-bar[hidden] { display: none; }
+.demo-label { padding: 0 6px 0 10px; opacity: .6; text-transform: uppercase; letter-spacing: .15em; font-size: 11px; }
+.demo-bar .seg { display: flex; background: rgba(255,255,255,.08); border-radius: 999px; padding: 2px; }
+.demo-bar button { border: 0; background: transparent; color: inherit; font: inherit; padding: 7px 11px; border-radius: 999px; cursor: pointer; }
+.demo-bar button.on { background: #f5ecd8; color: #222; }
+.demo-bar input { width: 150px; border: 0; border-radius: 999px; padding: 7px 12px; background: rgba(255,255,255,.12); color: inherit; font: inherit; outline: none; }
+@media (max-width: 560px) { .demo-bar { border-radius: 18px; bottom: 8px; } .demo-bar input { width: 120px; } }
+
+.music-btn { position: fixed; right: 16px; top: 16px; z-index: 140; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--accent); background: var(--bg2); color: var(--accent); font-size: 20px; cursor: pointer; }
+.music-btn.playing { animation: spin 4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.admin-card { position: relative; width: min(94vw, 560px); max-height: 90vh; overflow: auto; padding: 26px; border-radius: 18px; background: #fffaf0; color: #2a2118; font: 15px system-ui, sans-serif; }
+.admin-card h4 { margin: 0 0 14px; font-size: 20px; }
+.admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin-bottom: 14px; }
+.admin-card label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #6b5a45; }
+.admin-card label:has(input[type=checkbox]) { flex-direction: row; align-items: center; }
+.admin-card input, .admin-card select, .admin-card textarea { font: 14px system-ui; padding: 8px; border: 1px solid #d8c9ad; border-radius: 8px; width: 100%; }
+.admin-card input[type=checkbox] { width: auto; }
+.admin-card .btn { --accent: #8a1c2b; --accent-ink: #fff; font-family: system-ui; font-size: 14px; }
+.admin-card details { margin-top: 16px; } .admin-card textarea { margin-top: 8px; }
+.admin-card .x { position: absolute; right: 12px; top: 8px; border: 0; background: none; font-size: 26px; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Tamil script names: Great Vibes has no Tamil glyphs */
+html[lang="ta"] .names .name { font-family: "Noto Serif Tamil", serif; font-weight: 600; font-size: clamp(44px, 11vw, 76px); line-height: 1.25; }
+html[lang="ta"] .gate-names, html[lang="ta"] .footer-names, html[lang="ta"] .note cite { font-family: "Noto Serif Tamil", serif; font-size: 30px; }
+html[lang="ta"] .dear { font-family: "Noto Serif Tamil", serif; font-size: 22px; }
+@media (max-width: 900px) { .demo-label { display: none; } .demo-bar { gap: 6px; padding: 6px; } .demo-bar button { padding: 6px 9px; } }

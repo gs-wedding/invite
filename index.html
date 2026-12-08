@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" data-theme="silk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Meenakshi weds Karthik</title>
+  <meta name="description" content="You are invited to the wedding of Meenakshi & Karthik — 11 February 2027, Chennai.">
+  <meta property="og:title" content="Meenakshi weds Karthik · 11.02.2027">
+  <meta property="og:description" content="With the blessings of our elders, we invite you to our wedding in Chennai.">
+  <meta name="theme-color" content="#5a0f1f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Noto+Serif+Tamil:wght@400;600&family=Yeseva+One&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/extra.css">
+</head>
+<body>
+
+  <!-- Opening (doors / envelope / curtain / lamp) is injected by js/openings.js -->
+  <div id="gate" class="gate" role="dialog" aria-label="Open invitation"></div>
+  <div id="petals" aria-hidden="true"></div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="hero">
+      <div class="thoranam" data-svg="thoranam" aria-hidden="true"></div>
+      <div class="decor decor-gopuram" data-svg="gopuram" aria-hidden="true"></div>
+      <div class="decor decor-jasmine" aria-hidden="true"><div data-svg="jasmine"></div><div data-svg="jasmine"></div></div>
+      <div class="decor decor-lamps" aria-hidden="true"><div data-svg="lamp"></div><div data-svg="lamp"></div></div>
+      <div class="decor decor-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+      <div class="hero-inner reveal">
+        <div class="ganesha" aria-hidden="true"></div>
+        <div class="pillaiyar small no-ganesha-only">உ</div>
+        <p class="invocation" data-i18n="invocation">Sri Ganeshaya Namaha</p>
+        <p class="blessing" id="blessing"></p>
+        <p class="dear" id="dear"></p>
+        <p class="invite-line" id="inviteLine"></p>
+        <h2 class="names">
+          <span class="name" data-bind="bride"></span>
+          <span class="amp">&amp;</span>
+          <span class="name" data-bind="groom"></span>
+        </h2>
+        <div class="parents"><p id="brideParents"></p><p id="groomParents"></p></div>
+        <div class="hero-date">
+          <span class="label" data-i18n="muhurtham">Muhurtham</span>
+          <strong id="heroDate"></strong>
+          <span id="heroTime"></span>
+          <span class="tamil-date" id="tamilDate"></span>
+        </div>
+        <a class="scroll-cue" href="#date" aria-label="Scroll"><span></span></a>
+      </div>
+    </section>
+
+    <!-- ============ SAVE THE DATE ============ -->
+    <section id="date" class="section sec">
+      <div class="zari"></div>
+      <h3 class="title reveal" data-i18n="saveDate">Save the Date</h3>
+      <p class="sub reveal" data-i18n="scratchHint">Scratch the gold to reveal our big day</p>
+      <div class="scratch reveal">
+        <div class="scratch-under">
+          <div><small data-i18n="day">Day</small><b id="sDay"></b></div>
+          <div><small data-i18n="month">Month</small><b id="sMonth"></b></div>
+          <div><small data-i18n="year">Year</small><b id="sYear"></b></div>
+        </div>
+        <canvas id="scratchCanvas" aria-label="Scratch card"></canvas>
+      </div>
+      <div class="countdown reveal" id="countdown">
+        <div><b id="cdD">0</b><small data-i18n="days">Days</small></div>
+        <div><b id="cdH">0</b><small data-i18n="hours">Hours</small></div>
+        <div><b id="cdM">0</b><small data-i18n="mins">Mins</small></div>
+        <div><b id="cdS">0</b><small data-i18n="secs">Secs</small></div>
+      </div>
+      <div class="btn-row reveal">
+        <a class="btn ghost" id="gcalMain" target="_blank" rel="noopener" data-i18n="addCal">Add to Google Calendar</a>
+        <button class="btn ghost" id="icsAll" data-i18n="icsAll">Download all events (.ics)</button>
+      </div>
+    </section>
+
+    <!-- ============ EVENTS ============ -->
+    <section id="events" class="section alt sec">
+      <div class="zari"></div>
+      <h3 class="title reveal" data-i18n="events">The Celebrations</h3>
+      <div id="eventDays" class="event-days"></div>
+    </section>
+
+    <!-- ============ RITUALS ============ -->
+    <section id="rituals" class="section sec">
+      <div class="zari"></div>
+      <h3 class="title reveal" data-i18n="rituals">The Rituals</h3>
+      <p class="sub reveal" data-i18n="ritualsHint">Tap a card to know what's happening on stage</p>
+      <div id="ritualGrid" class="ritual-grid"></div>
+    </section>
+
+    <!-- ============ FAMILY ============ -->
+    <section id="family" class="section alt sec">
+      <div class="zari"></div>
+      <h3 class="title reveal" data-i18n="family">Our Families</h3>
+      <div class="family-grid reveal">
+        <div class="family-card"><h4 data-i18n="brideSide">Bride's family</h4><ul id="famBride"></ul></div>
+        <div class="family-card"><h4 data-i18n="groomSide">Groom's family</h4><ul id="famGroom"></ul></div>
+      </div>
+      <blockquote class="note reveal">
+        <p id="coupleNote"></p>
+        <cite>— <span data-bind="bride"></span> &amp; <span data-bind="groom"></span></cite>
+      </blockquote>
+    </section>
+
+    <!-- ============ VENUE ============ -->
+    <section id="venue" class="section sec">
+      <div class="zari"></div>
+      <h3 class="title reveal" data-i18n="venue">The Venue</h3>
+      <div class="venue reveal">
+        <div class="venue-info">
+          <h4 id="venueName"></h4>
+          <p id="venueAddr"></p>
+          <ul id="venueNotes"></ul>
+          <a class="btn" id="directions" target="_blank" rel="noopener" data-i18n="directions">Get directions</a>
+        </div>
+        <iframe id="venueMap" title="Venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+
+    <!-- ============ RSVP ============ -->
+    <section id="rsvp" class="section alt sec">
+      <div class="zari"></div>
+      <h3 class="title reveal" data-i18n="rsvp">Will you bless us with your presence?</h3>
+      <p class="sub reveal" id="rsvpDeadline"></p>
+      <p class="already" id="alreadyNote" hidden></p>
+      <form id="rsvpForm" class="rsvp form-card reveal" novalidate>
+        <label><span data-i18n="fName">Your name</span><input name="name" id="fName" required autocomplete="name"></label>
+        <div class="two">
+          <label><span data-i18n="fPhone">Phone (optional)</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+          <label><span data-i18n="fCity">Coming from (city)</span><input name="city" id="fCity" autocomplete="address-level2" list="cityList"></label>
+        </div>
+        <datalist id="cityList"></datalist>
+        <fieldset class="choice">
+          <legend data-i18n="fAttend">Will you attend?</legend>
+          <label class="pill"><input type="radio" name="attending" value="Yes" required><span data-i18n="yes">Joyfully accept</span></label>
+          <label class="pill"><input type="radio" name="attending" value="No"><span data-i18n="no">Regretfully decline</span></label>
+        </fieldset>
+        <div class="if-yes">
+          <label><span data-i18n="fGuests">Number of guests (including you)</span>
+            <div class="stepper"><button type="button" data-step="-1" aria-label="Fewer">−</button><input name="guests" id="fGuests" type="number" min="1" value="1" readonly><button type="button" data-step="1" aria-label="More">+</button></div>
+          </label>
+          <fieldset class="choice" id="fEvents"><legend data-i18n="fEvents">Which events will you join?</legend></fieldset>
+          <fieldset class="choice" id="fExcited"><legend data-i18n="fExcited">What are you most excited for?</legend></fieldset>
+        </div>
+        <label><span data-i18n="fMsg">A blessing or wish for the couple</span><textarea name="message" rows="3" maxlength="500"></textarea></label>
+        <button class="btn big" type="submit" id="submitBtn" data-i18n="send">Send RSVP</button>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </section>
+
+    <!-- ============ TUG OF WAR ============ -->
+    <section id="tug" class="section sec">
+      <div class="zari"></div>
+      <h3 class="title reveal" id="tugTitle"></h3>
+      <p class="sub reveal" data-i18n="tugHint">Whose side are you on? Pick one — every guest adds one pull to the rope.</p>
+      <div class="tug reveal" id="tugBox"></div>
+    </section>
+
+    <!-- ============ KILI JOSIYAM ============ -->
+    <section id="josiyam" class="section alt sec">
+      <div class="zari"></div>
+      <h3 class="title reveal" data-i18n="josiyam">Kili Josiyam</h3>
+      <p class="sub reveal" data-i18n="josiyamHint">Our wedding parrot has picked a fortune just for you</p>
+      <div class="josiyam reveal" id="josiyamBox"></div>
+    </section>
+
+    <!-- ============ WHO SAID IT (friends group only) ============ -->
+    <section id="whosaid" class="section sec" data-group-only>
+      <div class="zari"></div>
+      <h3 class="title reveal" id="wsTitle"></h3>
+      <p class="sub reveal" data-i18n="wsHint">Bride or groom? Swipe or tap. No cheating, machi.</p>
+      <div class="whosaid reveal" id="wsBox"></div>
+    </section>
+
+    <!-- ============ ASK THE COUPLE ============ -->
+    <section id="ask" class="section alt sec">
+      <div class="zari"></div>
+      <h3 class="title reveal" data-i18n="ask">Ask the Couple</h3>
+      <p class="sub reveal" data-i18n="askHint">Anonymous! Ask anything — we'll answer the best ones here.</p>
+      <form class="form-card reveal" id="askForm">
+        <label><span data-i18n="askQ">Your question</span><textarea name="question" rows="2" maxlength="300" required></textarea></label>
+        <label><span data-i18n="askBy">Sign as (optional nickname)</span><input name="nick" maxlength="40" placeholder="Curious cousin"></label>
+        <button class="btn" type="submit" data-i18n="askSend">Send anonymously</button>
+        <p class="form-status" role="status"></p>
+      </form>
+      <div class="qa-wall" id="qaWall"></div>
+    </section>
+
+    <!-- ============ SANGEETH ============ -->
+    <section id="sangeeth" class="section sec">
+      <div class="zari"></div>
+      <h3 class="title reveal" data-i18n="sangeeth">Sangeeth Dedications</h3>
+      <p class="sub reveal" data-i18n="sangeethHint">Request a song or sign up to perform on Sangeeth night 🎶</p>
+      <div class="sangeeth-grid reveal">
+        <form class="form-card" id="sangForm">
+          <label><span data-i18n="sSong">Song</span><input name="song" maxlength="80" required placeholder="Munbe Vaa"></label>
+          <label><span data-i18n="sFor">Dedicated to</span><select name="forWhom" id="sForWhom"></select></label>
+          <label><span data-i18n="sNote">A note (optional)</span><input name="note" maxlength="140"></label>
+          <label class="check"><input type="checkbox" name="perform" value="yes"> <span data-i18n="sPerform">I'll perform it myself 🎤</span></label>
+          <button class="btn" type="submit" data-i18n="sSend">Dedicate</button>
+          <p class="form-status" role="status"></p>
+        </form>
+        <div class="charts" id="sangTop"></div>
+      </div>
+    </section>
+
+    <!-- ============ TIME CAPSULE ============ -->
+    <section id="capsule" class="section alt sec">
+      <div class="zari"></div>
+      <h3 class="title reveal" data-i18n="capsule">Time-Capsule Letters</h3>
+      <p class="sub reveal" id="capsuleSub"></p>
+      <div class="capsule reveal">
+        <div class="seal-count"><div class="wax"><span id="capsuleCount">0</span></div><small data-i18n="sealed">letters sealed</small></div>
+        <form class="form-card" id="capsuleForm">
+          <label><span data-i18n="cLetter">Your letter to the couple</span><textarea name="letter" rows="4" maxlength="1500" required></textarea></label>
+          <label><span data-i18n="fName">Your name</span><input name="name" maxlength="60"></label>
+          <button class="btn" type="submit" data-i18n="cSeal">Seal my letter</button>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ COMING FROM ============ -->
+    <section id="cities" class="section sec">
+      <div class="zari"></div>
+      <h3 class="title reveal" data-i18n="cities">Coming From</h3>
+      <p class="sub reveal" id="citySummary"></p>
+      <div class="city-cloud reveal" id="cityCloud"></div>
+    </section>
+
+    <!-- ============ PREDICTIONS (optional) ============ -->
+    <section id="predictions" class="section alt sec">
+      <div class="zari"></div>
+      <h3 class="title reveal" data-i18n="predictions">Prediction Board</h3>
+      <p class="sub reveal" data-i18n="predHint">Place your (totally serious) bets</p>
+      <div class="pred-list reveal" id="predList"></div>
+    </section>
+
+    <!-- ============ BLESSINGS & ADVICE ============ -->
+    <section id="wishes" class="section sec">
+      <div class="zari"></div>
+      <h3 class="title reveal" data-i18n="wishes">Blessings &amp; Elders' Advice</h3>
+      <div class="wish-track"><div class="wish-row" id="wishRow"></div></div>
+      <form class="form-card wish-form reveal" id="blessForm">
+        <div class="choice">
+          <label class="pill"><input type="radio" name="kind" value="blessing" checked><span data-i18n="kBless">🌸 Blessing</span></label>
+          <label class="pill"><input type="radio" name="kind" value="advice"><span data-i18n="kAdvice">👵 Advice for married life</span></label>
+        </div>
+        <label><span data-i18n="bMsg">Your words</span><textarea name="message" rows="2" maxlength="400" required></textarea></label>
+        <label><span data-i18n="fName">Your name</span><input name="name" maxlength="60" required></label>
+        <button class="btn" type="submit" data-i18n="bSend">Add to the wall</button>
+        <p class="form-status" role="status"></p>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <div class="thoranam flip" data-svg="thoranam" aria-hidden="true"></div>
+      <p class="contacts" id="contacts"></p>
+      <p class="footer-names"><span data-bind="bride"></span> <em>&amp;</em> <span data-bind="groom"></span></p>
+      <p class="tiny">#<span id="hashtag"></span></p>
+    </footer>
+  </main>
+
+  <!-- ============ THANK YOU + KEEPSAKE ============ -->
+  <div class="modal" id="thanks" hidden>
+    <div class="modal-card">
+      <div class="pillaiyar small">உ</div>
+      <h4 data-i18n="thanks">Nandri!</h4>
+      <p id="thanksMsg"></p>
+      <div class="btn-row">
+        <button class="btn" id="keepsakeBtn" data-i18n="keepsake">Get my thamboolam card</button>
+        <button class="btn ghost" id="closeThanks" data-i18n="close">Close</button>
+      </div>
+      <img id="keepsakeImg" alt="Your keepsake card" hidden>
+    </div>
+  </div>
+
+  <button class="music-btn" id="musicBtn" hidden aria-label="Toggle music">♪</button>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/openings.js"></script>
+  <script src="js/interact.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>
