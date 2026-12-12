@@ -26,7 +26,7 @@ window.WEDDING = {
 
   bride: {
     name: "Rajagowri G", ta: "மீனாட்சி",
-    parents: "D/o Mr. R. Giridharan & Mrs. G. Rajeshwari",
+    parents: "D/o Mr.K. Giridharan & Mrs. G. Rajeshwari",
     parentsTa: "திரு. ரா. சுந்தரம் – திருமதி. சு. வள்ளி அவர்களின் மகள்",
   },
   groom: {
@@ -37,18 +37,18 @@ window.WEDDING = {
 
   inviters: {
     both:  { en: "The families of Giridharan & Ramamurthy", ta: "சுந்தரம் – ராமநாதன் குடும்பத்தினர்" },
-    bride: { en: "Mr. R. Sundaram & Mrs. S. Valli", ta: "திரு. ரா. சுந்தரம் – திருமதி. சு. வள்ளி" },
-    groom: { en: "Mr. K. Ramanathan & Mrs. R. Kamala", ta: "திரு. க. ராமநாதன் – திருமதி. ரா. கமலா" },
+    bride: { en: " Mr.K. Giridharan & Mrs. G. Rajeshwari", ta: "திரு. ரா. சுந்தரம் – திருமதி. சு. வள்ளி" },
+    groom: { en: "Mr. P. Ramamurthy & Mrs. R. Shanmugalakshmi", ta: "திரு. க. ராமநாதன் – திருமதி. ரா. கமலா" },
   },
 
   blessing: {
-    en: "With the divine grace of Sri Kapaleeswarar & Karpagambal and the blessings of our elders",
+    en: "With the divine grace of almighty and the blessings of our elders",
     ta: "ஸ்ரீ கபாலீஸ்வரர் – கற்பகாம்பாள் திருவருளாலும், பெரியோர்களின் ஆசியுடனும்",
   },
 
   muhurtham: {
-    start: "2027-02-11T07:30:00+05:30",
-    end:   "2027-02-11T09:00:00+05:30",
+    start: "2027-03-04T07:30:00+05:30",
+    end:   "2027-03-04T09:00:00+05:30",
     tamilDate: "தை 28, பராபவ ஆண்டு",
     details: { en: "Uthiram Nakshatram · Meena Lagnam", ta: "உத்திர நட்சத்திரம் · மீன லக்னம்" },
   },
@@ -56,17 +56,17 @@ window.WEDDING = {
   venue: {
     name: "Saral Swaram Community Hall",
     address: "Anuvijay Township, Chettikulam, Koodankulam, Tirunelveli, Tamil Nadu 627120",
-    mapQuery: "Mylapore, Chennai",
+    mapQuery: "Anuvijay Township, Chettikulam",
     notes: [
       "Valet parking available at the mandapam",
       "Rooms blocked for outstation guests — call us",
-      "Nearest metro: Mylapore (8 min walk)",
+      "Nearest station: Kanyakumari Railway Station",
     ],
   },
 
   events: [
-    { day: 1, title: "Sangeeth", ta: "சங்கீத்", icon: "🎶",
-      start: "2027-02-09T18:30:00+05:30", end: "2027-02-09T22:30:00+05:30",
+    { day: 1, title: "Mehendi", ta: "சங்கீத்", icon: "🎶",
+      start: "2027-03-02T10:00:00+05:30", end: "2027-03-02T22:30:00+05:30",
       desc: "Songs, dance-offs between the two families and a lot of laughter." },
     { day: 2, title: "Vratham & Kaapu Kattudhal", ta: "விரதம் & காப்பு கட்டுதல்", icon: "🪔",
       start: "2027-02-10T09:00:00+05:30", end: "2027-02-10T11:00:00+05:30",
